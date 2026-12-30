@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Shelfpack · Library export</title>
+  <script type="module" src="dashboard.mjs"></script>
+</head>
+<body>
+  <header><nav>
+    <div class="brand"><img src="icons/mark.svg" alt="" width="34" height="34">Shelfpack</div>
+    <span class="privacy"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5zM8 11l3 3 5-5"/></svg>Local export</span>
+    <button class="link" id="help">How it works</button>
+  </nav></header>
+  <main>
+    <section id="intro">
+      <div class="welcome card">
+        <div class="art"><img src="icons/box.svg" width="340" height="241" alt=""></div>
+        <div class="setup">
+          <div class="eyebrow">CHATGPT LIBRARY</div>
+          <h1>Pack your files</h1>
+          <p>Save your whole Library or choose a few files. Get the originals, a searchable gallery and a CSV index in one ZIP or folder.</p>
+          <div id="start">
+            <label class="check"><input type="checkbox" id="hidden">Include hidden files</label>
+            <button id="scan" class="primary wide">Scan Library <span aria-hidden="true">→</span></button>
+            <small>Keep this tab and your Library tab open until you finish.</small>
+          </div>
+          <div id="connect" hidden>
+            <p>Open your signed-in Library or Space tab, then click Shelfpack in the browser’s Extensions menu.</p>
+            <a class="primary wide" href="https://chatgpt.com/library" target="_blank" rel="noopener noreferrer">Open ChatGPT Library ↗</a>
+          </div>
+          <div id="scanning" hidden>
+            <progress aria-label="Scanning"></progress><p id="scanState" role="status">Connecting…</p>
+            <button id="stopScan" class="secondary">Stop scan</button>
+          </div>
+          <p id="introError" role="alert" hidden></p>
+        </div>
+      </div>
+      <p class="footnote">Only the files you select are downloaded. Nothing in ChatGPT is edited or deleted.</p>
+    </section>
+    <section id="review" hidden>
+      <div class="heading">
+        <div><div class="eyebrow">CHATGPT LIBRARY</div><h1>Choose files</h1></div>
+        <button id="rescan" class="secondary">New scan</button>
+      </div>
+      <p id="warning" class="notice" role="status" hidden></p>
+      <div class="columns">
+        <div class="card listing">
+          <div class="tools">
+            <div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input id="query" type="search" aria-label="Search files and folders" placeholder="Search files and folders">
+            </div>
+            <select id="type" aria-label="File type"><option value="">All types</option></select>
+          </div>
+          <div class="subbar">
+            <label class="check"><input type="checkbox" id="checkAll"><span id="matches">All files</span></label>
+            <button class="link" id="only">Select only matches</button>
+            <button class="link" id="clear">Clear all</button>
+          </div>
+          <div id="files"></div>
+          <div class="pages"><span id="range"></span><button aria-label="Previous page" id="previous">←</button><button aria-label="Next page" id="next">→</button></div>
+        </div>
+        <aside>
+          <section class="card panel">
+            <div class="eyebrow">YOUR EXPORT</div>
+            <h2 id="selected" aria-live="polite"></h2>
+            <p id="size"></p>
+            <div id="options">
+              <fieldset><legend>Save as</legend>
+                <label class="check"><input name="format" type="radio" value="zip" checked>ZIP archive</label>
+                <label id="folderLabel" class="check"><input name="format" type="radio" value="folder">Folder</label>
+              </fieldset>
+              <div id="resumeBox">
+                <p class="hint">Interrupted before? Choose your earlier export folder to skip what you have.</p>
+                <button id="resume" class="secondary wide">Skip files already saved</button>
+                <p id="resumeNote" role="status"></p>
+              </div>
+              <p class="hint" id="saveHint">Includes the files, a searchable gallery and a CSV index.</p>
+              <button id="save" class="primary wide"><svg viewBox="0 0 24 24"><path d="M4 14v6h16v-6M12 3v12m-5-5 5 5 5-5"/></svg><span id="saveLabel">Save ZIP</span></button>
+            </div>
+            <div id="progress" hidden>
+              <progress id="meter" aria-label="Export progress" max="1" value="0"></progress>
+              <b id="count" role="status"></b>
+              <p id="current"></p>
+              <p id="activity"></p>
+              <div class="actions"><button id="pause" class="secondary">Pause</button><button id="stop" class="link">Finish early</button></div>
+            </div>
+            <div id="outcome" hidden role="status">
+              <h3 id="resultTitle"></h3>
+              <p id="result"></p>
+              <button id="retry" class="secondary wide">Select remaining files</button>
+              <button id="report" class="link">Save report as CSV</button>
+            </div>
+          </section>
+          <small class="asideNote">Keep both tabs open. You can pause between files or finish early to save what’s ready.</small>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">How it works</h2>
+    <ol>
+      <li><b>Scan your saved files.</b> Use the toolbar button on ChatGPT Library or Space. A scan reads file details for your current account across pages, regardless of the filters in ChatGPT.</li>
+      <li><b>Review the list.</b> All results start selected. Searching hides rows without changing your selection. Use “Select only matches” to keep just the filtered files.</li>
+      <li><b>Choose a destination.</b> Keep both tabs open. Extract the ZIP, then open <strong>index.html</strong> to browse your files offline. Check <strong>files.csv</strong> for anything that could not be saved.</li>
+    </ol>
+    <p>Shelfpack uses your signed-in tab for file requests. It keeps no login details on disk and has no separate server or analytics. Some items, folder names or file types may be unavailable.</p>
+    <form method="dialog"><button class="primary wide">Got it</button></form>
+  </dialog>
+</body></html>

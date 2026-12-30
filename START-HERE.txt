@@ -1,0 +1,119 @@
+SHELFPACK  •  LIBRARY DOWNLOADER                                    1.0.2
+Independent extension for desktop Chrome and Microsoft Edge
+
+INSTALL ONCE
+
+1. Extract the entire ZIP into a folder you can keep. Leave the files
+   together. There is no installer, build command or account to create.
+
+2. Open chrome://extensions in Chrome or edge://extensions in Edge.
+   Enable Developer mode, then choose Load unpacked.
+
+3. Select the extracted folder containing manifest.json. If you see a
+   second folder inside the first, open it and look for manifest.json.
+   Shelfpack appears in your browser's Extensions menu. You can pin it.
+
+YOUR FIRST BACKUP
+
+1. Sign in at https://chatgpt.com/library in the browser profile where you
+   installed Shelfpack. If ChatGPT shows Space, open it and select All,
+   then Your items. Use your own account and files you may download.
+
+2. Click the Shelfpack toolbar icon while on the Library or Space tab.
+   Click Scan Library in the new tab. Keep both tabs open. Avoid switching
+   accounts, refreshing the original tab or putting your computer to sleep.
+
+3. Check the names and count against your Library. The scan starts from
+   the account's general file list, regardless of search or folder filters
+   on the ChatGPT page. Hidden files are excluded by default. To include
+   them, tick the option before scanning. All files found start selected.
+
+4. For a first check, click Clear all and select two or three small files.
+   Choose ZIP archive, then Save ZIP. Pick a fresh filename and save.
+   Extract it and open the files to confirm that the copies are correct.
+
+5. To save everything, clear any search or type filter and check All files.
+   To save a subset, search by name or folder, or pick a file type, then
+   click Select only matches. The header checkbox affects all matching
+   pages. Filtering alone preserves your earlier selections.
+
+6. Save a ZIP or choose Folder to create a fresh subfolder at your chosen
+   location. The ZIP uses uncompressed storage and switches to ZIP64 as
+   needed. Allow enough disk space for both the ZIP and its extracted copy.
+   A folder avoids the extra extraction step. When the native file picker
+   is unavailable, the browser download fallback is for small ZIPs only.
+   Keep the total below 380 MB in that mode.
+
+WHAT YOU GET
+
+   Files/         Original bytes under safe, unique names. Folder names
+                  are preserved when supplied. Missing folder names can
+                  be replaced with a short folder ID. Empty folders are
+                  omitted.
+   index.html     Search your saved files offline and preview common image
+                  formats. If using a ZIP, extract the whole archive first.
+   files.csv      Original names, saved paths, date, size and result for
+                  each selected file. Text resembling spreadsheet formulas
+                  is prefixed with an apostrophe for safer viewing.
+
+   Pause takes effect between files. Finish early closes the current export
+   after the active file. Select remaining files prepares a new export of
+   failed and unattempted items. Use a new destination for this second copy.
+   A report can also be saved from the results panel. A browser restart
+   requires another scan. A ZIP is usable only after it has finished saving.
+
+CONTINUING AN INTERRUPTED EXPORT
+
+   Scan again, click Skip files already saved and choose the earlier
+   ChatGPT-Library folder. Files with the same path and size are unticked.
+   Save the rest to a new folder and keep both. For an earlier ZIP, extract
+   it first. A ZIP that never finished saving cannot be used this way, so
+   choose Folder for a large Library. If the internet drops, Shelfpack
+   waits and continues when it returns. Keep both tabs open.
+
+IF SOMETHING IS MISSING
+
+• Check your Library account, hidden files setting, selection count and scan
+  warnings. Refresh the Library page, click Shelfpack again and start a new
+  scan if the connection closed. For a rate limit, wait before retrying.
+• The web interface used by ChatGPT can change. Test the extension with a
+  small batch before relying on it. If the scan returns no items or an
+  original is unavailable, try selecting it in Library and using Download.
+  Compare your results before deleting or moving any originals.
+• This version covers downloadable files returned by Library or Space.
+  It does not back up chat history, edit history, Trash, live Pages, Sites,
+  the separate My Images feed or project data outside your Library.
+  Shared items and browser-blocked formats may be unavailable.
+• Folders with long paths, protected locations or blocked file extensions
+  may cause the browser to stop a folder export. Try a ZIP instead.
+  Treat downloaded files with the same care as the originals.
+
+PRIVACY AND PERMISSIONS
+
+• activeTab and scripting allow the toolbar action to run an isolated
+  reader on the Library or Space tab you choose. No persistent host
+  permissions, cookies permission, password prompt, analytics or remote
+  code. The extension requires no separate API key or subscription.
+• library.js uses the existing ChatGPT session in that tab. It obtains a
+  temporary session authorization value in memory and uses it only on
+  same-origin ChatGPT metadata requests. It does not pass that value to
+  the dashboard, place it in an archive or save it to disk.
+• The extension asks ChatGPT for file listings and the selected originals.
+  ChatGPT may serve files from its storage providers. Transfers go through
+  the browser to your chosen disk location. There is no Shelfpack server.
+  Exported files, filenames and indexes are local, unencrypted copies.
+• Remove Shelfpack from the browser's Extensions page when finished if you
+  no longer need it. This leaves your downloaded archives in place.
+
+SOURCE AND CHECKS
+
+The readable source is included in this folder. No build is required.
+The offline tests use synthetic data and exercise file listing, transfer,
+ZIP64, indexing, the dashboard controls and failure handling. To rerun them
+with Node 22+ and Python 3 available as python3, open a terminal here and run
+
+    node --test tests/check.mjs
+
+This is an independent utility. It was tested with simulated Library
+responses. Live compatibility depends on your account and ChatGPT's current
+web interface. It is not affiliated with OpenAI or the linked store.
